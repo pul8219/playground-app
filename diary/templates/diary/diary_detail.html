@@ -1,0 +1,16 @@
+{% extends "diary/base.html" %}
+
+{% block title %}{{ object.title }} - 일기장{% endblock %}
+
+{% block content %}
+    <div class="card">
+        <h2>{{ object.title }}</h2>
+        <p class="meta">{{ object.created_at|date:"Y년 n월 j일 H:i" }}</p>
+        <hr style="margin: 16px 0; border: none; border-top: 1px solid #eee;">
+        <p style="white-space: pre-wrap; line-height: 1.7;">{{ object.content }}</p>
+        <div class="actions">
+            <a href="{% url 'diary:update' object.pk %}" class="btn btn-secondary">수정</a>
+            <a href="{% url 'diary:delete' object.pk %}" class="btn btn-danger">삭제</a>
+        </div>
+    </div>
+{% endblock %}

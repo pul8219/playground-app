@@ -1,0 +1,18 @@
+{% extends "diary/base.html" %}
+
+{% block header_actions %}
+    <a href="{% url 'diary:create' %}" class="btn btn-primary">새 일기 쓰기</a>
+{% endblock %}
+
+{% block content %}
+    {% for diary in object_list %}
+        <div class="card">
+            <h2><a href="{% url 'diary:detail' diary.pk %}">{{ diary.title }}</a></h2>
+            <p class="meta">{{ diary.created_at|date:"Y년 n월 j일 H:i" }}</p>
+        </div>
+    {% empty %}
+        <div class="card">
+            <p>아직 작성된 일기가 없습니다.</p>
+        </div>
+    {% endfor %}
+{% endblock %}

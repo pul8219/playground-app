@@ -1,0 +1,20 @@
+{% extends "diary/base.html" %}
+
+{% block title %}{% if object %}일기 수정{% else %}새 일기{% endif %} - 일기장{% endblock %}
+
+{% block content %}
+    <div class="card">
+        <h2>{% if object %}일기 수정{% else %}새 일기 쓰기{% endif %}</h2>
+        <form method="post" style="margin-top: 16px;">
+            {% csrf_token %}
+            <label for="id_title">제목</label>
+            <input type="text" name="title" id="id_title" value="{{ form.title.value|default:'' }}" required>
+            <label for="id_content">내용</label>
+            <textarea name="content" id="id_content" required>{{ form.content.value|default:'' }}</textarea>
+            <div class="actions">
+                <button type="submit" class="btn btn-primary">저장</button>
+                <a href="{% url 'diary:list' %}" class="btn btn-secondary">취소</a>
+            </div>
+        </form>
+    </div>
+{% endblock %}
